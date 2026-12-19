@@ -1,0 +1,214 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8fafc;
+  background: #0b1020;
+}
+
+.metronizer {
+  width: min(100%, 560px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 20px
+    max(24px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.status.active {
+  color: #67e8f9;
+}
+
+.bpm-control {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 88px minmax(150px, 1fr) 88px;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-button {
+  width: 64px;
+  min-height: 64px;
+  height: 88px;
+  border: 1px solid #334155;
+  border-radius: 24px;
+  background: #172033;
+  color: #f8fafc;
+  font-size: 3rem;
+  line-height: 1;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.step-button:active {
+  background: #26344f;
+  transform: scale(0.97);
+}
+
+.bpm-display {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bpm-display strong {
+  font-size: clamp(4.5rem, 24vw, 6rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.bpm-display span {
+  margin-top: 14px;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.metrics button {
+  min-width: 88px;
+  min-height: 44px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.metrics button.active {
+  border-color: #38bdf8;
+  background: #38bdf8;
+  color: #07111f;
+}
+
+.metrics button:disabled {
+  opacity: 0.55;
+}
+
+.metrics .add-meter {
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+  font-size: 1.5rem;
+}
+
+.cowbell-toggle,
+.retry-button {
+  min-height: 44px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: transparent;
+  color: #f8fafc;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.meter-editor {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 12px;
+  background: #111827;
+  box-sizing: border-box;
+}
+
+.meter-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #cbd5e1;
+}
+
+.meter-editor input,
+.meter-editor select {
+  min-height: 44px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0b1020;
+  color: #fff;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.meter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.meter-actions button {
+  min-height: 44px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #172033;
+  color: #fff;
+  padding: 0 12px;
+}
+
+.transport {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.play-button {
+  width: 88px;
+  height: 88px;
+  border: 0;
+  border-radius: 50%;
+  background: #38bdf8;
+  color: #07111f;
+  font-size: 2.5rem;
+  line-height: 1;
+  box-shadow: 0 16px 40px rgb(56 189 248 / 24%);
+  touch-action: manipulation;
+}
+
+.play-button.running {
+  background: #fb7185;
+  box-shadow: 0 16px 40px rgb(251 113 133 / 24%);
+}

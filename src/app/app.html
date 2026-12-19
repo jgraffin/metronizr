@@ -1,0 +1,127 @@
+<main class="metronizer">
+  <header>
+    <h1>Metronizr</h1>
+    <span class="status" [class.active]="isRunning()">
+      {{ isRunning() ? 'Tocando' : status() === 'suspended' ? 'Áudio suspenso' : status() === 'error' ? 'Erro no áudio' : 'Parado' }}
+    </span>
+  </header>
+
+  <section class="bpm-control" aria-label="Velocidade do metrônomo">
+    <button
+      class="step-button"
+      type="button"
+      aria-label="Diminuir um BPM"
+      (pointerdown)="startHold($event, -1)"
+      (pointerup)="stopHold()"
+      (pointercancel)="stopHold()"
+      (lostpointercapture)="stopHold()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      −
+    </button>
+
+    <div class="bpm-display" aria-live="polite">
+      <strong>{{ bpm() }}</strong>
+      <span>BPM</span>
+    </div>
+
+    <button
+      class="step-button"
+      type="button"
+      aria-label="Aumentar um BPM"
+      (pointerdown)="startHold($event, 1)"
+      (pointerup)="stopHold()"
+      (pointercancel)="stopHold()"
+      (lostpointercapture)="stopHold()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      +
+    </button>
+  </section>
+
+  <section class="metrics" aria-label="Métrica">
+    <button
+      type="button"
+      [class.active]="beatsPerMeasure() === 4"
+      [disabled]="isRunning()"
+      (click)="setMetric(4)"
+    >
+      4/4
+    </button>
+    <button
+      type="button"
+      [class.active]="beatsPerMeasure() === 7"
+      [disabled]="isRunning()"
+      (click)="setMetric(7)"
+    >
+      7/8
+    </button>
+    <button
+      type="button"
+      class="add-meter"
+      [disabled]="isRunning()"
+      aria-label="Adicionar métrica personalizada"
+      (click)="openMeterEditor()"
+    >
+      +
+    </button>
+  </section>
+
+  <button
+    class="cowbell-toggle"
+    type="button"
+    [attr.aria-pressed]="cowbellEnabled()"
+    [disabled]="isRunning()"
+    (click)="toggleCowbell()"
+  >
+    Cowbell {{ cowbellEnabled() ? 'ligado' : 'desligado' }}
+  </button>
+
+  @if (isMeterEditorOpen()) {
+    <section class="meter-editor" aria-label="Editor de compasso">
+      <label>
+        Numerador
+        <input
+          type="number"
+          min="1"
+          max="16"
+          [value]="customNumerator()"
+          (change)="setCustomNumerator(+$any($event.target).value)"
+        />
+      </label>
+      <label>
+        Denominador
+        <select
+          [value]="customDenominator()"
+          (change)="setCustomDenominator(+$any($event.target).value)"
+        >
+          <option [value]="2">2</option>
+          <option [value]="4">4</option>
+          <option [value]="8">8</option>
+          <option [value]="16">16</option>
+        </select>
+      </label>
+      <div class="meter-actions">
+        <button type="button" (click)="closeMeterEditor()">Cancelar</button>
+        <button type="button" (click)="applyCustomMeter()">Aplicar</button>
+      </div>
+    </section>
+  }
+
+  @if (status() === 'error') {
+    <button class="retry-button" type="button" (click)="togglePlayback()">Tentar novamente</button>
+  }
+
+  <section class="transport" aria-label="Controles do metrônomo">
+    <button
+      class="transport-button play-button"
+      type="button"
+      [class.running]="isRunning()"
+      [attr.aria-label]="isRunning() ? 'Parar metrônomo' : 'Iniciar metrônomo'"
+      (click)="togglePlayback()"
+    >
+      {{ isRunning() ? '■' : '▶' }}
+      <span>{{ isRunning() ? 'Parar' : 'Iniciar' }}</span>
+    </button>
+  </section>
+</main>
