@@ -10,6 +10,7 @@ export class MetronomeEngine {
   private bpm = 120;
   private beatsPerMeasure = 4;
   private accentOnFirstBeat = true;
+  private readonly scheduledSources = new Set<OscillatorNode>();
 
   get isRunning(): boolean {
     return this.scheduler !== null;
@@ -46,6 +47,14 @@ export class MetronomeEngine {
       clearInterval(this.scheduler);
       this.scheduler = null;
     }
+    for (const source of this.scheduledSources) {
+      try {
+        source.stop();
+      } catch {
+        // The source may have stopped naturally since it was scheduled.
+      }
+    }
+    this.scheduledSources.clear();
   }
 
   async dispose(): Promise<void> {
@@ -97,6 +106,10 @@ export class MetronomeEngine {
 
     oscillatorA.start(time);
     oscillatorB.start(time);
+    this.scheduledSources.add(oscillatorA);
+    this.scheduledSources.add(oscillatorB);
+    oscillatorA.onended = () => this.scheduledSources.delete(oscillatorA);
+    oscillatorB.onended = () => this.scheduledSources.delete(oscillatorB);
     oscillatorA.stop(time + 0.05);
     oscillatorB.stop(time + 0.05);
   }
