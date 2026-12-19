@@ -45,7 +45,9 @@ export class App {
     this.isRunning.set(true);
   }
 
-  protected startHold(delta: number): void {
+  protected startHold(event: PointerEvent, delta: number): void {
+    const target = event.currentTarget as HTMLElement;
+    target.setPointerCapture(event.pointerId);
     this.changeBpm(delta);
     this.holdDelay = setTimeout(() => {
       this.holdRepeat = setInterval(() => this.changeBpm(delta), 80);

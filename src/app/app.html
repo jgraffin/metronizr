@@ -6,9 +6,10 @@
       class="step-button"
       type="button"
       aria-label="Diminuir um BPM"
-      (pointerdown)="startHold(-1)"
+      (pointerdown)="startHold($event, -1)"
       (pointerup)="stopHold()"
-      (pointerleave)="stopHold()"
+      (pointercancel)="stopHold()"
+      (lostpointercapture)="stopHold()"
       (contextmenu)="$event.preventDefault()"
     >
       −
@@ -23,9 +24,10 @@
       class="step-button"
       type="button"
       aria-label="Aumentar um BPM"
-      (pointerdown)="startHold(1)"
+      (pointerdown)="startHold($event, 1)"
       (pointerup)="stopHold()"
-      (pointerleave)="stopHold()"
+      (pointercancel)="stopHold()"
+      (lostpointercapture)="stopHold()"
       (contextmenu)="$event.preventDefault()"
     >
       +
