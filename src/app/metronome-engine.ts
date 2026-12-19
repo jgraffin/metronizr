@@ -10,16 +10,23 @@ export class MetronomeEngine {
   private bpm = 120;
   private beatsPerMeasure = 4;
   private accentOnFirstBeat = true;
+  private cowbellEnabled = true;
   private readonly scheduledSources = new Set<OscillatorNode>();
 
   get isRunning(): boolean {
     return this.scheduler !== null;
   }
 
-  async start(bpm: number, beatsPerMeasure: number, accentOnFirstBeat = true): Promise<void> {
+  async start(
+    bpm: number,
+    beatsPerMeasure: number,
+    accentOnFirstBeat = true,
+    cowbellEnabled = true,
+  ): Promise<void> {
     this.bpm = bpm;
     this.beatsPerMeasure = beatsPerMeasure;
     this.accentOnFirstBeat = accentOnFirstBeat;
+    this.cowbellEnabled = cowbellEnabled;
 
     if (this.isRunning) {
       this.update(bpm, beatsPerMeasure, accentOnFirstBeat);
@@ -80,6 +87,7 @@ export class MetronomeEngine {
   }
 
   private playCowbell(time: number, accented: boolean): void {
+    if (!this.cowbellEnabled) return;
     if (!this.context) return;
 
     const output = this.context.createGain();
