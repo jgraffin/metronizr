@@ -1,0 +1,63 @@
+<main class="metronizer">
+  <h1>Metronizer</h1>
+
+  <section class="bpm-control" aria-label="Velocidade do metrônomo">
+    <button
+      class="step-button"
+      type="button"
+      aria-label="Diminuir um BPM"
+      (pointerdown)="startHold(-1)"
+      (pointerup)="stopHold()"
+      (pointerleave)="stopHold()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      −
+    </button>
+
+    <div class="bpm-display" aria-live="polite">
+      <strong>{{ bpm() }}</strong>
+      <span>BPM</span>
+    </div>
+
+    <button
+      class="step-button"
+      type="button"
+      aria-label="Aumentar um BPM"
+      (pointerdown)="startHold(1)"
+      (pointerup)="stopHold()"
+      (pointerleave)="stopHold()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      +
+    </button>
+  </section>
+
+  <section class="metrics" aria-label="Métrica">
+    <button
+      type="button"
+      [class.active]="beatsPerMeasure() === 4"
+      [disabled]="isRunning()"
+      (click)="setMetric(4)"
+    >
+      4/4
+    </button>
+    <button
+      type="button"
+      [class.active]="beatsPerMeasure() === 7"
+      [disabled]="isRunning()"
+      (click)="setMetric(7)"
+    >
+      7/8
+    </button>
+  </section>
+
+  <button
+    class="play-button"
+    type="button"
+    [class.running]="isRunning()"
+    [attr.aria-label]="isRunning() ? 'Parar metrônomo' : 'Iniciar metrônomo'"
+    (click)="togglePlayback()"
+  >
+    {{ isRunning() ? '■' : '▶' }}
+  </button>
+</main>
