@@ -1,6 +1,6 @@
 <main class="metronizer">
   <header>
-    <h1>Metronizer</h1>
+    <h1>Metronizr</h1>
     <span class="status" [class.active]="isRunning()">
       {{ isRunning() ? 'Tocando' : status() === 'suspended' ? 'Áudio suspenso' : status() === 'error' ? 'Erro no áudio' : 'Parado' }}
     </span>
