@@ -27,7 +27,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('.metrics button');
-    expect(buttons.length).toBe(2);
+    expect(buttons.length).toBe(3);
     expect(buttons[0].textContent).toContain('4/4');
     expect(buttons[1].textContent).toContain('7/8');
   });
