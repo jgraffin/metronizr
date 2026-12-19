@@ -18,6 +18,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  overflow: hidden;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 h1 {
@@ -25,6 +33,19 @@ h1 {
   font-size: 1.35rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.status {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.status.active {
+  color: #67e8f9;
 }
 
 .bpm-control {
@@ -36,7 +57,8 @@ h1 {
 }
 
 .step-button {
-  width: 88px;
+  width: 64px;
+  min-height: 64px;
   height: 88px;
   border: 1px solid #334155;
   border-radius: 24px;
@@ -62,7 +84,7 @@ h1 {
 }
 
 .bpm-display strong {
-  font-size: clamp(5rem, 28vw, 8rem);
+  font-size: clamp(4.5rem, 24vw, 6rem);
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
 }
@@ -77,6 +99,8 @@ h1 {
 
 .metrics {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -99,6 +123,76 @@ h1 {
 
 .metrics button:disabled {
   opacity: 0.55;
+}
+
+.metrics .add-meter {
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+  font-size: 1.5rem;
+}
+
+.cowbell-toggle,
+.retry-button {
+  min-height: 44px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: transparent;
+  color: #f8fafc;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.meter-editor {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 12px;
+  background: #111827;
+  box-sizing: border-box;
+}
+
+.meter-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #cbd5e1;
+}
+
+.meter-editor input,
+.meter-editor select {
+  min-height: 44px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0b1020;
+  color: #fff;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.meter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.meter-actions button {
+  min-height: 44px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #172033;
+  color: #fff;
+  padding: 0 12px;
+}
+
+.transport {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .play-button {

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 
 import { clampBpm, MetronomeEngine } from './metronome-engine';
 
@@ -107,6 +107,15 @@ export class App {
     if (this.holdRepeat !== null) {
       clearInterval(this.holdRepeat);
       this.holdRepeat = null;
+    }
+  }
+
+  @HostListener('document:visibilitychange')
+  protected onVisibilityChange(): void {
+    if (document.hidden && this.isRunning()) {
+      this.engine.stop();
+      this.isRunning.set(false);
+      this.status.set('suspended');
     }
   }
 }

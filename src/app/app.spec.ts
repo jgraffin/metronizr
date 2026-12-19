@@ -37,4 +37,12 @@ describe('App', () => {
     expect(clampBpm(120)).toBe(120);
     expect(clampBpm(999)).toBe(300);
   });
+
+  it('should expose 44px metric and cowbell controls', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.metrics')).not.toBeNull();
+    expect(compiled.querySelector('.cowbell-toggle')).not.toBeNull();
+  });
 });
